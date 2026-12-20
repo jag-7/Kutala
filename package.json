@@ -1,7 +1,7 @@
 {
-  "name": "sos-cisp",
+  "name": "kutala-sos",
   "version": "1.0.0",
-  "description": "Sistema de Comunicação de Emergência SOS CISP",
+  "description": "Sistema de Comunicação de Emergência Kutala SOS",
   "main": "index.html",
   "scripts": {
     "start": "npx serve . -p 8000",
@@ -19,16 +19,8 @@
     "responsive",
     "web-app"
   ],
-  "author": "SOS CISP Team",
+  "author": "Kutala SOS Team",
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/soscisp/sos-cisp.git"
-  },
-  "bugs": {
-    "url": "https://github.com/soscisp/sos-cisp/issues"
-  },
-  "homepage": "https://soscisp.com",
   "devDependencies": {
     "live-server": "^1.2.2",
     "serve": "^14.2.0"

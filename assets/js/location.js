@@ -318,7 +318,7 @@ class LocationManager {
         if (navigator.share) {
             try {
                 const shareData = {
-                    title: 'Minha Localização - SOS CISP',
+                    title: 'Minha Localização - Kutala SOS',
                     text: `Estou em: ${this.formatLocation(this.currentLocation)}`,
                     url: this.getGoogleMapsUrl()
                 };

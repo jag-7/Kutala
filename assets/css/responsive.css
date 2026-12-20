@@ -1,4 +1,4 @@
-/* SOS CISP - Estilos Responsivos */
+/* Kutala SOS - Estilos Responsivos */
 /* Complementa o design moderno com responsividade avançada */
 
 /* Breakpoints */
@@ -513,21 +513,6 @@
     }
 }
 
-/* Ajustes para modo escuro/claro (se necessário) */
-@media (prefers-color-scheme: light) {
-    :root {
-        --bg-primary: #f8f9fa;
-        --bg-secondary: #ffffff;
-        --bg-tertiary: #e9ecef;
-        --bg-card: rgba(255, 255, 255, 0.8);
-        --text-primary: #212529;
-        --text-secondary: #6c757d;
-        --text-muted: #adb5bd;
-        --border-primary: rgba(0, 0, 0, 0.1);
-        --border-secondary: rgba(0, 0, 0, 0.2);
-    }
-}
-
 /* Ajustes para usuários que preferem menos movimento */
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -567,10 +552,10 @@
 /* Ajustes para contraste alto */
 @media (prefers-contrast: high) {
     :root {
-        --border-primary: rgba(255, 255, 255, 0.5);
-        --border-secondary: rgba(255, 255, 255, 0.7);
-        --text-secondary: #ffffff;
-        --text-muted: #cccccc;
+        --border-primary: #73847d;
+        --border-secondary: #52665e;
+        --text-secondary: #354a43;
+        --text-muted: #354a43;
     }
     
     .container,
@@ -586,3 +571,23 @@
         border-width: 2px;
     }
 } 
+
+@media (max-width: 768px) {
+    .screen.screen-centered {
+        padding: var(--spacing-md);
+    }
+
+    .screen.screen-centered > .container {
+        width: 100%;
+        margin: 0;
+        padding: var(--spacing-lg);
+    }
+
+    #access-selection .container {
+        max-width: 100%;
+    }
+
+    #access-selection .access-grid {
+        grid-template-columns: 1fr;
+    }
+}

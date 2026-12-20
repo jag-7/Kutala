@@ -1,7 +1,7 @@
-// SOS CISP - Aplicação Unificada com Armazenamento Local
+// Kutala SOS - Aplicação Unificada com Armazenamento Local
 // Este arquivo contém toda a funcionalidade da aplicação em um só lugar
 
-class SOSCISPApp {
+class KutalaSOSApp {
     constructor() {
         this.currentScreen = 'splash-screen';
         this.currentUser = null;
@@ -16,8 +16,8 @@ class SOSCISPApp {
         this.localStorage = {
             users: this.loadFromStorage('users') || {
                 police: [
-                    { id: 'POL007', code: 'CISP2007', name: 'Agente Silva', type: 'police' },
-                    { id: 'POL008', code: 'CISP2008', name: 'Agente Santos', type: 'police' }
+                    { id: 'POL007', code: 'KUTA2007', name: 'Agente Silva', type: 'police' },
+                    { id: 'POL008', code: 'KUTA2008', name: 'Agente Santos', type: 'police' }
                 ],
                 citizens: [
                     { id: '123456789', password: '123456', name: 'João Silva', email: 'joao@email.com', phone: '123456789', address: 'Rua A, 123', type: 'citizen' },
@@ -133,7 +133,7 @@ class SOSCISPApp {
     }
 
     init() {
-        console.log('Inicializando SOS CISP...');
+        console.log('Inicializando Kutala SOS...');
 
         // Verificar se todos os elementos necessários estão presentes
         this.checkRequiredElements();
@@ -141,7 +141,7 @@ class SOSCISPApp {
         this.setupEventListeners();
         this.startSplashScreen();
 
-        console.log('SOS CISP inicializado com sucesso');
+        console.log('Kutala SOS inicializado com sucesso');
     }
 
     checkRequiredElements() {
@@ -498,7 +498,7 @@ class SOSCISPApp {
                 messagesList.innerHTML = messages.map(message => {
                     // Preparar dados para o HTML
                     const audioButton = message.message_type === 'audio' ?
-                        `<br><button onclick="window.sosCISPApp.playAudioMessage('${message.audioData || ''}')" style="background: var(--accent-color); color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-top: 5px; font-size: 12px;">
+                        `<br><button onclick="window.kutalaSOSApp.playAudioMessage('${message.audioData || ''}')" style="background: var(--accent-color); color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-top: 5px; font-size: 12px;">
                             <i class="fas fa-play"></i> Reproduzir Áudio
                         </button>` : '';
 
@@ -1176,18 +1176,18 @@ class SOSCISPApp {
 
 // Inicializar aplicação quando o DOM estiver carregado
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('DOM carregado, iniciando SOS CISP...');
+    console.log('DOM carregado, iniciando Kutala SOS...');
 
     // Aguardar um pouco mais para garantir que todos os recursos estejam carregados
     setTimeout(() => {
         try {
-            window.sosCISPApp = new SOSCISPApp();
-            console.log('SOS CISP inicializado com sucesso');
+            window.kutalaSOSApp = new KutalaSOSApp();
+            console.log('Kutala SOS inicializado com sucesso');
         } catch (error) {
-            console.error('Erro ao inicializar SOS CISP:', error);
+            console.error('Erro ao inicializar Kutala SOS:', error);
             // Fallback: tentar inicializar novamente
             setTimeout(() => {
-                window.sosCISPApp = new SOSCISPApp();
+                window.kutalaSOSApp = new KutalaSOSApp();
             }, 500);
         }
     }, 200);
@@ -1196,10 +1196,10 @@ document.addEventListener('DOMContentLoaded', () => {
 // Funções globais para compatibilidade com onclick
 window.showScreen = (screenId) => {
     console.log(`Função global showScreen chamada para: ${screenId}`);
-    if (window.sosCISPApp) {
-        window.sosCISPApp.showScreen(screenId);
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.showScreen(screenId);
     } else {
-        console.error('Aplicação SOS CISP não inicializada');
+        console.error('Aplicação Kutala SOS não inicializada');
         // Fallback direto
         const splashScreen = document.getElementById('splash-screen');
         if (splashScreen) {
@@ -1219,83 +1219,83 @@ window.showScreen = (screenId) => {
 };
 
 window.sendSOS = () => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.sendSOS();
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.sendSOS();
     }
 };
 
 window.sendLocation = () => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.sendLocation();
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.sendLocation();
     }
 };
 
 window.sendQuickMessage = (message) => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.sendQuickMessage(message);
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.sendQuickMessage(message);
     }
 };
 
 window.toggleAudioRecording = () => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.toggleAudioRecording();
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.toggleAudioRecording();
     }
 };
 
 window.sendCustomMessage = () => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.sendCustomMessage();
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.sendCustomMessage();
     }
 };
 
 window.toggleMenu = () => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.toggleMenu();
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.toggleMenu();
     }
 };
 
 window.toggleCitizenMenu = () => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.toggleCitizenMenu();
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.toggleCitizenMenu();
     }
 };
 
 window.showCitizenSettings = () => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.showCitizenSettings();
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.showCitizenSettings();
     }
 };
 
 window.citizenLogout = () => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.citizenLogout();
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.citizenLogout();
     }
 };
 
 window.showSettings = () => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.showSettings();
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.showSettings();
     }
 };
 
 window.logout = () => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.logout();
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.logout();
     }
 };
 
 window.goBack = () => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.goBack();
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.goBack();
     }
 };
 
 // Função para debug - pular splash screen
 window.skipSplash = () => {
     console.log('Função skipSplash chamada');
-    if (window.sosCISPApp) {
+    if (window.kutalaSOSApp) {
         console.log('Navegando via aplicação');
-        window.sosCISPApp.showScreen('access-selection');
+        window.kutalaSOSApp.showScreen('access-selection');
     } else {
         console.log('Aplicação não inicializada, usando fallback');
         // Fallback direto
@@ -1320,21 +1320,21 @@ window.skipSplash = () => {
 
 // Função para atualizar dados do dashboard
 window.refreshData = () => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.refreshData();
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.refreshData();
     }
 };
 
 // Função para mostrar configurações
 window.showSettings = () => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.showSettings();
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.showSettings();
     }
 };
 
 // Função para mostrar configurações do cidadão
 window.showCitizenSettings = () => {
-    if (window.sosCISPApp) {
-        window.sosCISPApp.showCitizenSettings();
+    if (window.kutalaSOSApp) {
+        window.kutalaSOSApp.showCitizenSettings();
     }
 };
