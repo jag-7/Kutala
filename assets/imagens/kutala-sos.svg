@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="title">
+  <title id="title">Kutala SOS</title>
+  <path d="M100 8 176 36v54c0 49-31 81-76 102C55 171 24 139 24 90V36z" fill="#173f3b"/>
+  <path d="M100 21 163 44v46c0 40-24 67-63 87-39-20-63-47-63-87V44z" fill="#f2f5e9"/>
+  <circle cx="100" cy="79" r="39" fill="#e36b48"/>
+  <path d="M94 51h12v22h22v12h-22v22H94V85H72V73h22z" fill="#fff"/>
+  <path d="M54 132h92" fill="none" stroke="#173f3b" stroke-linecap="round" stroke-width="5"/>
+  <text x="100" y="151" fill="#173f3b" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2" text-anchor="middle">KUTALA</text>
+  <text x="100" y="172" fill="#e36b48" font-family="Arial, sans-serif" font-size="20" font-weight="800" text-anchor="middle">SOS</text>
+</svg>

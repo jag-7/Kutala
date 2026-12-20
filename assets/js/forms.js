@@ -71,7 +71,7 @@ class FormManager {
                 
             case 'police-code':
                 isValid = this.validatePoliceCode(value);
-                errorMessage = 'Código deve ter formato CISP + 4 dígitos';
+                errorMessage = 'Código deve ter formato KUTA + 4 dígitos';
                 break;
                 
             case 'citizen-bi':
@@ -132,7 +132,7 @@ class FormManager {
     }
     
     validatePoliceCode(value) {
-        return /^CISP\d{4}$/.test(value);
+        return /^KUTA\d{4}$/.test(value);
     }
     
     validateBI(value) {
@@ -244,11 +244,11 @@ class FormManager {
         // Simular validação no servidor
         await this.simulateServerRequest();
         
-        if (data.policeId === 'POL007' && data.policeCode === 'CISP2007') {
+        if (data.policeId === 'POL007' && data.policeCode === 'KUTA2007') {
             this.showFormSuccess('Login realizado com sucesso!');
             setTimeout(() => {
-                if (window.sosCISPApp) {
-                    window.sosCISPApp.handlePoliceLogin();
+                if (window.kutalaSOSApp) {
+                    window.kutalaSOSApp.handlePoliceLogin();
                 }
             }, 1000);
         } else {
@@ -269,8 +269,8 @@ class FormManager {
         if (data.bi === '123456789' && data.password === 'senha123') {
             this.showFormSuccess('Login realizado com sucesso!');
             setTimeout(() => {
-                if (window.sosCISPApp) {
-                    window.sosCISPApp.handleCitizenLogin();
+                if (window.kutalaSOSApp) {
+                    window.kutalaSOSApp.handleCitizenLogin();
                 }
             }, 1000);
         } else {

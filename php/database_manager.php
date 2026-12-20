@@ -1,6 +1,6 @@
 <?php
 /**
- * SOS CISP - Gerenciador de Banco de Dados
+ * Kutala SOS - Gerenciador de Banco de Dados
  * Usa SQLite para simplicidade
  */
 
@@ -9,7 +9,7 @@ class DatabaseManager {
     private $dbPath;
     
     public function __construct() {
-        $this->dbPath = __DIR__ . '/../database/sos_cisp_simple.db';
+        $this->dbPath = __DIR__ . '/../database/kutala_sos_simple.db';
         $this->initDatabase();
     }
     
@@ -74,9 +74,9 @@ class DatabaseManager {
         if ($stmt->fetchColumn() == 0) {
             $this->db->exec("
                 INSERT INTO police_users (id, name, code, rank, department) VALUES 
-                ('POL007', 'Agente POL007', 'CISP2007', 'Agente', 'CISP'),
-                ('POL008', 'Agente POL008', 'CISP2008', 'Agente', 'CISP'),
-                ('POL009', 'Agente POL009', 'CISP2009', 'Agente', 'CISP')
+                ('POL007', 'Agente POL007', 'KUTA2007', 'Agente', 'Kutala SOS'),
+                ('POL008', 'Agente POL008', 'KUTA2008', 'Agente', 'Kutala SOS'),
+                ('POL009', 'Agente POL009', 'KUTA2009', 'Agente', 'Kutala SOS')
             ");
         }
         
@@ -125,7 +125,7 @@ class DatabaseManager {
             $data['name'],
             $data['code'],
             $data['rank'] ?? 'Agente',
-            $data['department'] ?? 'CISP'
+            $data['department'] ?? 'Kutala SOS'
         ]);
     }
     

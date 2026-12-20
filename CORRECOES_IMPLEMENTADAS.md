@@ -1,11 +1,11 @@
-# ✅ CORREÇÕES IMPLEMENTADAS - SOS CISP
+# ✅ CORREÇÕES IMPLEMENTADAS - Kutala SOS
 
 ## 🔧 **PROBLEMAS CORRIGIDOS**
 
 ### 1. **Banco de Dados Real Implementado**
 - ✅ **Problema**: Dados estáticos no painel policial
 - ✅ **Solução**: Criado banco de dados SQLite com tabelas reais
-- ✅ **Arquivos**: `database/sos_cisp_simple.db`, `php/database_manager.php`
+- ✅ **Arquivos**: `database/kutala_sos_simple.db`, `php/database_manager.php`
 
 ### 2. **APIs PHP Funcionais**
 - ✅ **Problema**: Sem conexão entre frontend e backend
@@ -61,7 +61,7 @@ messages (id, sender_id, sender_type, sender_name, message_type, content, latitu
 ```
 
 ### **Dados Padrão**
-- **Polícia**: POL007 / CISP2007
+- **Polícia**: POL007 / KUTA2007
 - **Cidadãos**: 123456789 / 123456, 987654321 / 123456, 555666777 / 123456
 
 ## 🎨 **DESIGN MELHORADO**
@@ -125,7 +125,7 @@ sqlite3 --version
 ```
 
 ### **2. Credenciais de Teste**
-- **Polícia**: POL007 / CISP2007
+- **Polícia**: POL007 / KUTA2007
 - **Cidadão**: 123456789 / 123456
 
 ### **3. Funcionalidades para Testar**
@@ -138,7 +138,7 @@ sqlite3 --version
 ## 📁 **ARQUIVOS MODIFICADOS**
 
 ### **Novos Arquivos**
-- `database/sos_cisp_simple.db` - Banco SQLite
+- `database/kutala_sos_simple.db` - Banco SQLite
 - `php/database_manager.php` - Gerenciador de BD
 - `php/api/get_messages.php` - API mensagens
 - `php/api/send_message.php` - API envio
